@@ -1,5 +1,5 @@
-# build output
-dist/
+# build output — kept in repo for easy server deployment
+# dist/
 # generated types
 .astro/
 
