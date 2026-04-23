@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = '787BroWorkshop — PPF, Wraps, Detailing & Tuning',
+  description = 'Premium automotive protection and customisation. PPF, vinyl wraps, ceramic coatings, body kits, exhaust and performance tuning for European performance cars.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    <!-- Google Fonts – preconnect first (performance) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+
+    <!-- ── Scroll animation (IntersectionObserver) ─────────────────── -->
+    <script>
+      const animEls = document.querySelectorAll('[data-animate]');
+      if (animEls.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const delay = parseInt(el.dataset.delay ?? '0', 10);
+              if (delay) {
+                setTimeout(() => el.classList.add('is-visible'), delay);
+              } else {
+                el.classList.add('is-visible');
+              }
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        );
+        animEls.forEach((el) => observer.observe(el));
+      }
+    </script>
+
+    <!-- ── Navbar scroll-based bg ──────────────────────────────────── -->
+    <script>
+      const navbar = document.querySelector('.navbar');
+      if (navbar) {
+        const onScroll = () => {
+          navbar.classList.toggle('scrolled', window.scrollY > 20);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+    </script>
+
+    <!-- ── FAQ accordion ───────────────────────────────────────────── -->
+    <script>
+      document.querySelectorAll('.faq-item').forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger') as HTMLElement;
+        const answer  = item.querySelector('.faq-answer') as HTMLElement;
+        if (!trigger || !answer) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          // Close all
+          document.querySelectorAll('.faq-item').forEach((i) => {
+            i.classList.remove('open');
+            i.querySelector('.faq-answer')?.classList.remove('open');
+            (i.querySelector('.faq-trigger') as HTMLElement)?.setAttribute('aria-expanded', 'false');
+          });
+          // Open clicked (if was closed)
+          if (!isOpen) {
+            item.classList.add('open');
+            answer.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    </script>
+
+    <!-- ── Gallery carousel ────────────────────────────────────────── -->
+    <script>
+      const track    = document.getElementById('gallery-track') as HTMLElement | null;
+      const prevBtn  = document.getElementById('gallery-prev');
+      const nextBtn  = document.getElementById('gallery-next');
+
+      if (track && prevBtn && nextBtn) {
+        let index = 0;
+        const GAP = 16;
+        const items = Array.from(track.querySelectorAll('.gallery-item')) as HTMLElement[];
+        const total = items.length;
+        const getPerPage = () => (window.innerWidth >= 768 ? 3 : 2);
+
+        const update = () => {
+          const perPage     = getPerPage();
+          const containerW  = track.parentElement!.clientWidth;
+          const itemW       = (containerW - GAP * (perPage - 1)) / perPage;
+          items.forEach((item) => { item.style.width = itemW + 'px'; });
+          const maxIndex = Math.max(0, total - perPage);
+          if (index > maxIndex) index = maxIndex;
+          track.style.transform = `translateX(-${index * (itemW + GAP)}px)`;
+        };
+
+        nextBtn.addEventListener('click', () => {
+          const perPage = getPerPage();
+          index = index < total - perPage ? index + 1 : 0;
+          update();
+        });
+        prevBtn.addEventListener('click', () => {
+          const perPage = getPerPage();
+          index = index > 0 ? index - 1 : Math.max(0, total - perPage);
+          update();
+        });
+
+        let resizeTimer: ReturnType<typeof setTimeout>;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => { index = 0; update(); }, 100);
+        }, { passive: true });
+
+        update();
+      }
+    </script>
+  </body>
+</html>

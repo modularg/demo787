@@ -1,0 +1,84 @@
+---
+const reviews = [
+  {
+    quote: "Viņi ne tikai aplīmēja manu mašīnu. Viņi saprata tieši to, ko es gribēju, un izpildīja to nevainojami. Uzmanība katrai paneļa malai ir kaut kas tāds, ko citur vienkārši nav.",
+    name: "Toms Bērziņš",
+    role: "Porsche 911 GT3 īpašnieks",
+    initials: "TB",
+  },
+  {
+    quote: "Mana Ferrari krāsa tagad ir neaizskarama. Pilna priekšēja PPF un Gyeon keramikas pārklājums — tā ir īsta sirdsmieru. Labāku ieguldījumu nevar iedomāties.",
+    name: "Aleksanders Moretī",
+    role: "Ferrari F8 Tributo īpašnieks",
+    initials: "AM",
+  },
+  {
+    quote: "Tūnings pilnīgi transformēja manu BMW. Vairāk jaudas, vairāk pārliecības, vairāk klātbūtnes katru reizi, kad uzbraucu. Šie puiši ir patiesi meistari.",
+    name: "Henriks Larsens",
+    role: "BMW M440i xDrive īpašnieks",
+    initials: "HL",
+  },
+];
+---
+<section class="px-[5%] py-24 md:py-32" style="background:#080808; border-top:1px solid #161616">
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div data-animate="fade-left">
+        <p class="text-[10px] font-bold tracking-[0.3em] uppercase mb-3" style="color:#C9A84C">Atsauksmes</p>
+        <h2
+          class="font-black leading-none text-white"
+          style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.25rem,5.5vw,4.5rem)"
+        >
+          Ko saka īpašnieki
+        </h2>
+      </div>
+      <p class="text-sm max-w-xs" style="color:#666" data-animate="fade-right">
+        Īstas mašīnas. Īsti rezultāti. Īsta aizraušanās.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {reviews.map((r, i) => (
+        <blockquote
+          class="flex flex-col p-7"
+          style="background:#0d0d0d; border:1px solid #1d1d1d"
+          data-animate="fade-up"
+          data-delay={String(i * 100)}
+        >
+          <!-- Stars – accessible: role + aria-label -->
+          <div class="flex gap-1 mb-5" role="img" aria-label="5 zvaigznes no 5">
+            {Array(5).fill(null).map(() => (
+              <svg class="w-4 h-4 star flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Quote text ≥16px, line-height 1.6 -->
+          <p class="text-base leading-relaxed font-medium text-white mb-8 flex-1" style="line-height:1.65">
+            "{r.quote}"
+          </p>
+
+          <!-- Author -->
+          <footer class="flex items-center gap-3.5 pt-5" style="border-top:1px solid #1d1d1d">
+            <div
+              class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0"
+              style="background:rgba(201,168,76,0.15); color:#C9A84C; font-family:'Bebas Neue',sans-serif; letter-spacing:0.05em"
+              aria-hidden="true"
+            >
+              {r.initials}
+            </div>
+            <div>
+              <cite class="not-italic text-sm font-semibold text-white block">{r.name}</cite>
+              <span class="text-xs" style="color:#666">{r.role}</span>
+            </div>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,72 @@
+---
+const faqs = [
+  {
+    q: 'Vai jūs nesabojāsiet manu auto?',
+    a: 'Nē. Katrs tehniķis ir sertificēts. Katrs instruments ir precīzijas klases. Mēs esam apkalpojuši tūkstošiem augstvērtīgu automašīnu bez neviena incidenta. Jūsu auto ir drošībā pie mums.',
+  },
+  {
+    q: 'Vai jūs strādājat ar manu modeli?',
+    a: 'Ja tas ir sporta auto, mēs to pazīstam. Porsche, Ferrari, BMW, Mercedes, Lamborghini, Aston Martin, McLaren — mēs specializējamies visās šajās markās.',
+  },
+  {
+    q: 'Kādus produktus jūs izmantojat?',
+    a: 'XPEL un 3M PPF. Ceramic Pro, Gyeon un Modesta pārklājumiem. Avery Dennison un 3M vinilam. Nekā lēta. Nekādu kompromisu.',
+  },
+  {
+    q: 'Cik ilgs laiks nepieciešams uzstādīšanai?',
+    a: 'PPF un vinils aizņem 3–7 dienas atkarībā no apjoma. Tūnings un detalizācija tiek plānoti atbilstoši jūsu grafikam. Mēs vienmēr sniedzam precīzu tāmi iepriekš.',
+  },
+  {
+    q: 'Vai jūs piedāvājat garantiju?',
+    a: 'Pilna garantija uz visiem materiāliem un darbu. Mēs stāvam aiz katra paveiktā darba, un XPEL materiāliem ir sava ražotāja garantija.',
+  },
+  {
+    q: 'Kā es varu pierakstīties?',
+    a: 'Rakstiet mums Instagram @787broworkshop. Mēs apstiprinām jūsu laiku dažu stundu laikā.',
+  },
+];
+---
+<section id="faq" class="px-[5%] py-24 md:py-32" style="background:#0a0a0a; border-top:1px solid #1a1a1a">
+  <div class="mx-auto max-w-7xl">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+
+      <!-- Left label -->
+      <div data-animate="fade-left">
+        <p class="text-xs font-semibold tracking-[0.25em] uppercase mb-4" style="color:#C9A84C">BUJ</p>
+        <h2
+          class="text-[clamp(2.5rem,6vw,5rem)] font-black leading-none text-white mb-6"
+          style="font-family:'Bebas Neue',sans-serif"
+        >
+          Jautājumi
+        </h2>
+        <p class="text-sm mb-10" style="color:#888">
+          Viss, kas jums jāzina pirms pierakstīšanās. Vēl nav skaidrs? Rakstiet mums tieši.
+        </p>
+        <a href="https://www.instagram.com/787broworkshop/" target="_blank" rel="noopener" class="btn-primary">
+          Rakstīt Instagram
+        </a>
+      </div>
+
+      <!-- FAQ accordion -->
+      <div class="flex flex-col divide-y" style="border-color:#1a1a1a" data-animate="fade-right">
+        {faqs.map((faq, i) => (
+          <div class="faq-item py-5" data-animate="fade-up" data-delay={String(i * 60)}>
+            <button class="faq-trigger w-full flex items-center justify-between gap-4 text-left">
+              <span class="text-sm font-semibold text-white">{faq.q}</span>
+              <span class="faq-icon w-5 h-5 flex items-center justify-center flex-shrink-0 rounded-full border" style="border-color:#333; color:#C9A84C">
+                <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 12">
+                  <path d="M6 1v10M1 6h10"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p class="text-sm pt-3 pb-1 leading-relaxed" style="color:#888">{faq.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>

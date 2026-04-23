@@ -1,0 +1,119 @@
+---
+---
+<header class="navbar fixed top-0 left-0 right-0 z-50 px-[5%]">
+  <div class="mx-auto max-w-7xl flex items-center justify-between" style="height:64px">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-3 flex-shrink-0" aria-label="787BroWorkshop sākumlapa">
+      <div class="flex-shrink-0 w-9 h-9 flex items-center justify-center" style="background:#C9A84C">
+        <span style="font-family:'Bebas Neue',sans-serif; font-size:15px; font-weight:700; color:#0a0a0a; letter-spacing:0.02em; line-height:1">787</span>
+      </div>
+      <div class="leading-none hidden sm:block">
+        <div class="text-white font-bold text-sm tracking-[0.15em] uppercase leading-none">787Bro</div>
+        <div class="text-[9px] tracking-[0.22em] uppercase font-semibold mt-0.5" style="color:#C9A84C">Workshop</div>
+      </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center" aria-label="Galvenā navigācija">
+      {[
+        { href: '#services', label: 'Pakalpojumi' },
+        { href: '#gallery',  label: 'Galerija'    },
+        { href: '#team',     label: 'Par mums'    },
+        { href: '#faq',      label: 'BUJ'         },
+      ].map(link => (
+        <a
+          href={link.href}
+          class="px-4 text-sm font-medium transition-colors duration-150 hover:text-white"
+          style="color:rgba(255,255,255,0.6); min-height:44px; display:flex; align-items:center"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Desktop CTAs -->
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="#contact" class="btn-ghost" style="padding:0.5rem 1.25rem; font-size:0.75rem">Kontakti</a>
+      <a
+        href="https://www.instagram.com/787broworkshop/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+        style="padding:0.5rem 1.25rem; font-size:0.75rem"
+        aria-label="Saņemt piedāvājumu — Instagram"
+      >
+        Saņemt piedāvājumu
+      </a>
+    </div>
+
+    <!-- Hamburger -->
+    <button
+      id="burger"
+      class="hamburger lg:hidden flex flex-col gap-[6px] p-3 -mr-3"
+      aria-label="Atvērt navigācijas izvēlni"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="mobile-menu lg:hidden"
+    style="border-top:1px solid rgba(255,255,255,0.06); background:rgba(10,10,10,0.97)"
+    role="navigation"
+    aria-label="Mobilā navigācija"
+  >
+    <nav class="flex flex-col px-2 pb-6 pt-3">
+      {[
+        { href: '#services', label: 'Pakalpojumi' },
+        { href: '#gallery',  label: 'Galerija'    },
+        { href: '#team',     label: 'Par mums'    },
+        { href: '#faq',      label: 'BUJ'         },
+      ].map(link => (
+        <a
+          href={link.href}
+          class="flex items-center py-3.5 px-3 text-sm font-medium transition-colors duration-150 border-b"
+          style="color:rgba(255,255,255,0.6); border-color:rgba(255,255,255,0.05); min-height:48px"
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="flex flex-col gap-3 pt-5 px-1">
+        <a href="#contact" class="btn-ghost w-full" style="justify-content:center">Kontakti</a>
+        <a
+          href="https://www.instagram.com/787broworkshop/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary w-full"
+          style="justify-content:center"
+        >
+          Saņemt piedāvājumu
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const burger = document.getElementById('burger');
+  const menu   = document.getElementById('mobile-menu');
+  burger?.addEventListener('click', () => {
+    const isOpen = menu?.classList.contains('open');
+    burger.classList.toggle('open');
+    menu?.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(!isOpen));
+  });
+  menu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger?.classList.remove('open');
+      menu.classList.remove('open');
+      burger?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

@@ -1,0 +1,114 @@
+---
+---
+<section class="relative min-h-dvh flex items-center justify-center overflow-hidden" aria-label="Galvenā sadaļa">
+
+  <!-- Background image -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="/images/hero.jpg"
+      alt=""
+      aria-hidden="true"
+      width="1920"
+      height="1080"
+      class="w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      style="object-position:center 35%"
+    />
+    <div class="absolute inset-0" style="background:linear-gradient(105deg,rgba(10,10,10,0.93) 0%,rgba(10,10,10,0.55) 55%,rgba(10,10,10,0.3) 100%)"></div>
+    <div class="absolute inset-0" style="background:linear-gradient(to top,#0a0a0a 0%,transparent 50%)"></div>
+    <div class="absolute bottom-0 left-0 w-[40vw] h-[30vh] pointer-events-none"
+         style="background:radial-gradient(ellipse at 0% 100%,rgba(201,168,76,0.07) 0%,transparent 70%)"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 w-full px-[5%] pt-20 pb-24">
+    <div class="mx-auto max-w-7xl">
+      <div class="max-w-2xl">
+
+        <!-- Eyebrow -->
+        <div
+          class="inline-flex items-center gap-2.5 mb-8 px-3 py-1.5"
+          style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25)"
+          data-animate="fade-down"
+        >
+          <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A84C"></span>
+          <span class="text-[10px] font-bold tracking-[0.28em] uppercase" style="color:#C9A84C">
+            Premium Automobiļu Studija
+          </span>
+        </div>
+
+        <!-- Headline -->
+        <h1
+          class="font-black leading-none tracking-tight mb-6 text-white"
+          style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3.5rem,9vw,7.5rem); line-height:0.95"
+          data-animate="fade-up"
+          data-delay="80"
+        >
+          Tavs auto ir<br />
+          pelnījis<br />
+          <span style="color:#C9A84C">vairāk.</span>
+        </h1>
+
+        <!-- Sub -->
+        <p
+          class="mb-10 leading-relaxed max-w-md"
+          style="color:rgba(255,255,255,0.65); font-size:clamp(0.9375rem,1.5vw,1.0625rem)"
+          data-animate="fade-up"
+          data-delay="160"
+        >
+          Mēs transformējam premium automašīnas ar precizitāti un meistarstiepumu —
+          PPF, aplīmēšana, tūnings un detalizācija tiem, kas nepieļauj kompromisus.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-3" data-animate="fade-up" data-delay="240">
+          <a href="#contact" class="btn-primary">Pierakstīties konsultācijai</a>
+          <a
+            href="https://www.instagram.com/787broworkshop/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline"
+            aria-label="Skatīt 787BroWorkshop Instagram"
+          >
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+            @787broworkshop
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div
+          class="flex flex-wrap gap-x-10 gap-y-4 mt-14 pt-8"
+          style="border-top:1px solid rgba(255,255,255,0.08)"
+          data-animate="fade-up"
+          data-delay="320"
+        >
+          {[
+            { value: '500+', label: 'Transformētas mašīnas' },
+            { value: '8+',   label: 'Gadi meistarībā'      },
+            { value: '5.0★', label: 'Google vērtējums'     },
+          ].map(stat => (
+            <div>
+              <div class="font-black" style="font-family:'Bebas Neue',sans-serif; font-size:clamp(1.75rem,4vw,2.5rem); color:#C9A84C; line-height:1">
+                {stat.value}
+              </div>
+              <div class="text-[10px] tracking-[0.22em] uppercase mt-1.5" style="color:rgba(255,255,255,0.4)">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-8 right-[5%] z-10 flex flex-col items-center gap-2" aria-hidden="true"
+       data-animate="fade-in" data-delay="400">
+    <span class="text-[9px] tracking-[0.3em] uppercase" style="color:rgba(201,168,76,0.5)">Scroll</span>
+    <div class="w-px h-10" style="background:linear-gradient(to bottom,rgba(201,168,76,0.5),transparent)"></div>
+  </div>
+</section>

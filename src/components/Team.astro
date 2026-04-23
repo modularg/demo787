@@ -1,0 +1,118 @@
+---
+const team = [
+  {
+    photo: '/images/team-p1.png',
+    name: 'Māris Bērziņš',
+    role: 'Galvenais tehniķis',
+    bio: 'Piecpadsmit gadi aplīmē Eiropas sporta automašīnas. Katrs panelis ir svarīgs.',
+  },
+  {
+    photo: '/images/team-p2.png',
+    name: 'Andris Kalniņš',
+    role: 'PPF speciālists',
+    bio: 'XPEL sertificēts. Neredzamā aizsardzība, kas kalpo mūžīgi.',
+  },
+  {
+    photo: '/images/team-p3.png',
+    name: 'Jānis Ozols',
+    role: 'Detalizācijas meistars',
+    bio: 'Keramikas pārklājumi un krāsas atjaunošana. Jūsu auto — ideāls.',
+  },
+  {
+    photo: '/images/team-p5.png',
+    name: 'Roberts Liepa',
+    role: 'Tūninga inženieris',
+    bio: 'ECU optimizācija Porsche, BMW, Ferrari. Jauda atbrīvota.',
+  },
+  {
+    photo: '/images/team-p6.png',
+    name: 'Kārlis Vītoliņš',
+    role: 'Instalāciju vadītājs',
+    bio: 'Precīza izlīdzināšana un nevainojama izpilde katrā projektā.',
+  },
+];
+---
+<section id="team" class="px-[5%] py-24 md:py-32" style="background:#0a0a0a; border-top:1px solid #161616">
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Header -->
+    <div class="max-w-xl mb-14">
+      <p class="text-[10px] font-bold tracking-[0.3em] uppercase mb-4" style="color:#C9A84C" data-animate="fade-up">
+        Meistari
+      </p>
+      <h2
+        class="font-black leading-none text-white mb-4"
+        style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.25rem,5.5vw,4.5rem)"
+        data-animate="fade-up"
+        data-delay="80"
+      >
+        Rokas aiz tā visa
+      </h2>
+      <p class="text-sm" style="color:#666" data-animate="fade-up" data-delay="150">
+        Sertificēti tehniķi, kas izturas pret jūsu auto kā pret savējo.
+      </p>
+    </div>
+
+    <!-- Team grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+      {team.map((member, i) => (
+        <article
+          class="flex flex-col"
+          data-animate="fade-up"
+          data-delay={String(50 + i * 60)}
+        >
+          <!-- Photo -->
+          <div
+            class="mb-4 overflow-hidden"
+            style="aspect-ratio:3/4; background:#111; max-height:220px"
+          >
+            <img
+              src={member.photo}
+              alt={`${member.name} — ${member.role}`}
+              width="300"
+              height="400"
+              class="w-full h-full object-cover object-top transition-transform duration-500"
+              style="transition:transform 0.5s cubic-bezier(0.16,1,0.3,1)"
+              loading="lazy"
+            />
+          </div>
+          <!-- Info -->
+          <p class="text-sm font-bold text-white leading-tight">{member.name}</p>
+          <p class="text-[10px] font-semibold tracking-[0.12em] uppercase mt-0.5 mb-2" style="color:#C9A84C">{member.role}</p>
+          <p class="text-xs leading-relaxed" style="color:#555">{member.bio}</p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Join CTA -->
+    <div
+      class="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-7"
+      style="background:#0d0d0d; border:1px solid #1d1d1d"
+      data-animate="fade-up"
+      data-delay="200"
+    >
+      <div>
+        <h4 class="text-xl font-black text-white mb-1.5" style="font-family:'Bebas Neue',sans-serif">
+          Pievienojies komandai
+        </h4>
+        <p class="text-sm" style="color:#666">
+          Mēs vienmēr meklējam sertificētus tehniķus un entuziastus.
+        </p>
+      </div>
+      <a
+        href="https://www.instagram.com/787broworkshop/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-ghost flex-shrink-0"
+        aria-label="Piesakies darbam — Instagram"
+      >
+        Piesakies Instagram
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  article:hover img { transform: scale(1.06); }
+</style>

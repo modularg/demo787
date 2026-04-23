@@ -1,0 +1,95 @@
+---
+const brands = [
+  { src: '/images/brand-1.png', name: 'XPEL',    tagline: 'Aizsargplēves'      },
+  { src: '/images/brand-2.png', name: '3M',       tagline: 'PPF & Folija'       },
+  { src: '/images/brand-3.png', name: 'SunTek',   tagline: 'Logu plēves'        },
+  { src: '/images/brand-4.png', name: 'LLumar',   tagline: 'Plēves'             },
+  { src: '/images/brand-5.png', name: 'KDX',      tagline: 'Vinila plēves'      },
+];
+---
+
+<section class="py-14 md:py-16 overflow-hidden" style="background:#060606; border-top:1px solid #161616; border-bottom:1px solid #161616">
+
+  <!-- Header -->
+  <div class="px-[5%] mb-10 text-center" data-animate="fade-up">
+    <p class="text-[10px] font-bold tracking-[0.3em] uppercase mb-1" style="color:#C9A84C">Partneri</p>
+    <h2
+      class="font-black leading-none text-white"
+      style="font-family:'Bebas Neue',sans-serif; font-size:clamp(1.75rem,4vw,3rem)"
+    >
+      Mēs strādājam ar TOP zīmoliem
+    </h2>
+  </div>
+
+  <!-- Infinite horizontal marquee -->
+  <div class="partners-track-wrapper relative" aria-label="Mūsu partneru zīmoli" role="region">
+
+    <!-- Fade edges -->
+    <div class="absolute left-0 top-0 bottom-0 z-10 w-20 pointer-events-none"
+         style="background:linear-gradient(90deg,#060606,transparent)"></div>
+    <div class="absolute right-0 top-0 bottom-0 z-10 w-20 pointer-events-none"
+         style="background:linear-gradient(270deg,#060606,transparent)"></div>
+
+    <div class="partners-track">
+      {[...brands, ...brands].map((brand) => (
+        <div class="partner-item flex flex-col items-center gap-3 px-8">
+          <div class="logo-pill">
+            <img
+              src={brand.src}
+              alt={brand.name}
+              width="120"
+              height="40"
+              class="brand-img"
+              loading="lazy"
+            />
+          </div>
+          <span class="text-[9px] tracking-[0.18em] uppercase font-medium" style="color:#444; white-space:nowrap">{brand.tagline}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .partners-track-wrapper { overflow: hidden; }
+
+  .partners-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marquee 24s linear infinite;
+  }
+
+  .partners-track:hover { animation-play-state: paused; }
+
+  .logo-pill {
+    background: rgba(255,255,255,0.92);
+    border-radius: 6px;
+    padding: 10px 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+  }
+
+  .partner-item:hover .logo-pill { opacity: 1; }
+
+  .brand-img {
+    height: 32px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partners-track { animation: none; }
+  }
+</style>
