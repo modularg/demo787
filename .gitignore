@@ -23,9 +23,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# leftover scratch files in root
-*.jpg
-*.jpeg
-*.png
-brand logos/
-team pics/
+# leftover scratch files in root (root-only patterns)
+/*.jpg
+/*.jpeg
+/*.png
+/brand logos/
+/team pics/
